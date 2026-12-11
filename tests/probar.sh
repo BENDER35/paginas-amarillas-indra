@@ -22,9 +22,9 @@ JAVA_CMD=(java -jar linux-java/paginas-amarillas-indra.jar --data "$TMP/contacto
 echo "== Compilando version .NET =="
 if dotnet publish windows-dotnet/PaginasAmarillasIndra.csproj -c Release -o "$TMP/dotnet-pub" >"$TMP/build-dotnet.log" 2>&1; then
   ok "dotnet publish .NET"
-  DOTNET_CMD=(env DOTNET_ROLL_FORWARD=Major "$TMP/dotnet-pub/PaginasAmarillasIndra")
+  DOTNET_CMD=(env DOTNET_ROLL_FORWARD=Major "$TMP/dotnet-pub/PaginasAmarillasIndra" --data "$TMP/contactos.csv")
 else
-  ko "dotnet publish .NET"; cat "$TMP/build-dotnet.log"; DOTNET_CMD=(dotnet run --project windows-dotnet/PaginasAmarillasIndra.csproj --)
+  ko "dotnet publish .NET"; cat "$TMP/build-dotnet.log"; DOTNET_CMD=(dotnet run --project windows-dotnet/PaginasAmarillasIndra.csproj -- --data "$TMP/contactos.csv")
 fi
 
 for impl in "JAVA" "DOTNET"; do
