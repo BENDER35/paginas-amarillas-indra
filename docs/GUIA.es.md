@@ -105,10 +105,10 @@ La opción `--lang` va **siempre antes** del comando. Los nombres de los comando
 
 Este proyecto vive en dos sitios a la vez y se sincroniza solo:
 
-1. **GitHub → GitLab:** GitLab tiene un *pull mirror* desde GitHub; además, el workflow `.github/workflows/mirror-to-gitlab.yml` empuja cada commit de `main` a GitLab.
-2. **GitLab → GitHub:** el job `mirror_to_github` de `.gitlab-ci.yml` empuja los commits que nacen en GitLab hacia GitHub.
-3. **Antibucle:** antes de empujar, cada script hace `git ls-remote` y compara el SHA; si el commit ya está en el destino, **no hace nada**.
-4. **Credenciales:** una clave SSH de despliegue (solo este repositorio, con escritura) cuyo lado privado vive como secreto en GitHub Secrets y como variable *masked* en GitLab CI. Nunca está en el repositorio.
+1. **GitHub → GitLab:** GitLab tiene un *pull mirror* desde GitHub; además, el workflow `.github/workflows/mirror-to-gitlab.yml` empuja cada commit de `main` a GitLab (verificado: el workflow terminó en éxito y GitLab recibió el commit).
+2. **GitLab → GitHub:** GitLab tiene un *push mirror* nativo por SSH hacia GitHub (no consume cuota de CI; verificado con un commit de prueba nacido en GitLab que apareció en GitHub). Como respaldo queda el job `mirror_to_github` de `.gitlab-ci.yml`.
+3. **Antibucle:** antes de empujar, cada workflow hace `git ls-remote` y compara el SHA; si el commit ya está en el destino, **no hace nada**. En los espejos nativos, re-empujar un commit ya presente es un no-op.
+4. **Credenciales:** claves SSH de despliegue (solo este repositorio, con escritura): la de los workflows (lado privado como secreto en GitHub Secrets y variable *masked* en base64 en GitLab CI) y la clave pública que GitLab generó para su push mirror, registrada como deploy key en GitHub. Ninguna clave privada está en el repositorio.
 
 Para probarlo: haz un commit vacío en GitHub (`git commit --allow-empty -m "prueba espejo"`) y mira GitLab; y viceversa clonando GitLab. En minutos, el otro lado lo tendrá.
 

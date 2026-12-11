@@ -106,7 +106,7 @@ CSVrik aurkitzen ez bada, programak barneko adibide-datuak erabiltzen ditu eta h
 Proiektu hau bi lekutan bizi da aldi berean eta bere kabuz sinkronizatzen da:
 
 1. **GitHub → GitLab:** GitLabek GitHubetik *pull mirror* dauka; gainera, `.github/workflows/mirror-to-gitlab.yml` lan-fluxuak `main`-eko commit bakoitza GitLabera bidaltzen du.
-2. **GitLab → GitHub:** `.gitlab-ci.yml`-ko `mirror_to_github` lanak GitLaben jaiotako commitak GitHubera bidaltzen ditu.
+2. **GitLab → GitHub:** GitLabek SSH bidezko *push mirror* natibo bat du GitHuberantz (ez du CI kuotarik kontsumitzen; GitLaben jaiotako proba-commit batekin egiaztatuta). `.gitlab-ci.yml`-ko `mirror_to_github` lana babeskopia gisa geratzen da.
 3. **Begizta-kontrakoa:** bidali aurretik, script bakoitzak `git ls-remote` egiten du eta SHA alderatzen du; commit helburuan badago dagoeneko, **ez du ezer egiten**.
 4. **Kredentzialak:** hedatze-gako SSH dedikatu bat (repo hau bakarrik, idazketarekin) zeinaren alde pribatua GitHub Secrets-en eta GitLab CI-ko *masked* aldagai batean bizi den. Ez dago inoiz repoan.
 

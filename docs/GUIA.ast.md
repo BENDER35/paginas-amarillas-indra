@@ -106,7 +106,7 @@ L'opción `--lang` va **siempres enantes** del comandu. Los nomes de los comando
 Esti proyeutu vive en dos sitios a la vez y se sincroniza solo:
 
 1. **GitHub → GitLab:** GitLab tien un *pull mirror* dende GitHub; amás, el workflow `.github/workflows/mirror-to-gitlab.yml` empuja cada commit de `main` a GitLab.
-2. **GitLab → GitHub:** el job `mirror_to_github` de `.gitlab-ci.yml` empuja los commits que nacen en GitLab hacia GitHub.
+2. **GitLab → GitHub:** GitLab tien un *push mirror* nativu por SSH hacia GitHub (nun consume cuota de CI; verificáu con un commit de prueba naciu en GitLab qu'apaeció en GitHub). El job `mirror_to_github` de `.gitlab-ci.yml` queda como respaldu.
 3. **Antibucle:** enantes d'empujar, cada script fai `git ls-remote` y compara'l SHA; si'l commit yá ta nel destín, **nun fai nada**.
 4. **Credenciales:** una clave SSH de despliegue (solo esti repositoriu, con escritura) que'l so llau priváu vive como secretu en GitHub Secrets y como variable *masked* en GitLab CI. Nunca ta nel repositoriu.
 

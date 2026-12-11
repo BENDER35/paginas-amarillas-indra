@@ -105,10 +105,10 @@ If no CSV is found, built-in sample data is used and adding a contact creates `d
 
 This project lives in two places at once and synchronises itself:
 
-1. **GitHub → GitLab:** GitLab has a *pull mirror* from GitHub; additionally the workflow `.github/workflows/mirror-to-gitlab.yml` pushes every `main` commit to GitLab.
-2. **GitLab → GitHub:** the `mirror_to_github` job in `.gitlab-ci.yml` pushes commits born on GitLab back to GitHub.
-3. **Anti-loop:** before pushing, each script runs `git ls-remote` and compares the SHA; if the commit already exists at the destination it **does nothing**.
-4. **Credentials:** a dedicated SSH deploy key (this repository only, read/write) whose private half lives as a GitHub secret and as a masked GitLab CI variable. It is never in the repository.
+1. **GitHub → GitLab:** GitLab has a *pull mirror* from GitHub; additionally the workflow `.github/workflows/mirror-to-gitlab.yml` pushes every `main` commit to GitLab (verified: the workflow succeeded and GitLab received the commit).
+2. **GitLab → GitHub:** GitLab has a native SSH *push mirror* to GitHub (it does not consume CI quota; verified with a test commit born on GitLab that appeared on GitHub). The `mirror_to_github` job in `.gitlab-ci.yml` remains as a backup.
+3. **Anti-loop:** before pushing, each workflow runs `git ls-remote` and compares the SHA; if the commit already exists at the destination it **does nothing**. With native mirrors, re-pushing an existing commit is a no-op.
+4. **Credentials:** SSH deploy keys (this repository only, read/write): the workflow key (private half as a GitHub secret and as a masked base64 GitLab CI variable) and the public key GitLab generated for its push mirror, registered as a deploy key on GitHub. No private key is ever in the repository.
 
 To test it: make an empty commit on GitHub (`git commit --allow-empty -m "mirror test"`) and check GitLab; and vice versa by cloning GitLab. Within minutes the other side will have it.
 

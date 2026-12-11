@@ -86,10 +86,10 @@ paginas-amarillas-indra/
 
 Este repositorio se mantiene sincronizado automáticamente en ambos sentidos:
 
-- **GitHub → GitLab:** espejo *pull* configurado en GitLab + workflow de GitHub Actions (`.github/workflows/mirror-to-gitlab.yml`).
-- **GitLab → GitHub:** job `mirror_to_github` en `.gitlab-ci.yml`.
-- **Antibucle:** cada sincronización comprueba si el commit ya existe en el destino (`ls-remote` por SHA) y se detiene si es así.
-- **Clave SSH dedicada** de espejo (solo de despliegue, con escritura solo en este repo) guardada como secreto/ variable masked en ambos CI. Ver [docs/GUIA.es.md §9](docs/GUIA.es.md).
+- **GitHub → GitLab:** espejo *pull* configurado en el proyecto de GitLab + workflow de GitHub Actions (`.github/workflows/mirror-to-gitlab.yml`), verificado automáticamente.
+- **GitLab → GitHub:** *push mirror* nativo de GitLab (remote mirror por SSH, sin consumir cuota CI) + job `mirror_to_github` de `.gitlab-ci.yml` como respaldo.
+- **Antibucle:** los workflows comprueban si el commit ya existe en el destino (`ls-remote` por SHA) y se detienen si es así; los espejos nativos son inherentemente idempotentes.
+- **Claves SSH de despliegue** (solo este repo, con escritura): una para los workflows (secreto en GitHub / variable masked en GitLab) y la pública generada por GitLab para su push mirror, registrada en GitHub. Ver [docs/GUIA.es.md §9](docs/GUIA.es.md).
 
 ## 🔒 Privacidad (importante)
 
