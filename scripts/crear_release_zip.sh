@@ -15,7 +15,8 @@ echo "== Compilando Java =="
 
 echo "== Compilando Windows (.NET win-x64 autocontenido) =="
 if dotnet publish windows-dotnet/PaginasAmarillasIndra.csproj -c Release -r win-x64 \
-     --self-contained true -o windows-dotnet/publish-win > /tmp/opencode/dotnet-win.log 2>&1; then
+     --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true \
+     -o windows-dotnet/publish-win > /tmp/opencode/dotnet-win.log 2>&1; then
   echo "  exe autocontenido OK"
 else
   echo "  AVISO: fallo el autocontenido; se usa publish normal"; cat /tmp/opencode/dotnet-win.log | tail -n 5
@@ -31,7 +32,7 @@ tar --exclude='./.git' --exclude='./dist' --exclude='./windows-dotnet/bin' \
 # Artefactos compilados listos para usar
 cp linux-java/paginas-amarillas-indra.jar "$STAGE/linux-java/"
 mkdir -p "$STAGE/windows-dotnet/publish-win"
-cp windows-dotnet/publish-win/PaginasAmarillasIndra.exe "$STAGE/windows-dotnet/publish-win/" 2>/dev/null || true
+cp -r windows-dotnet/publish-win/. "$STAGE/windows-dotnet/publish-win/" 2>/dev/null || true
 chmod +x "$STAGE/linux-java/run.sh" "$STAGE/linux-java/build.sh" "$STAGE/buscar.sh" "$STAGE/tests/probar.sh" 2>/dev/null || true
 
 cat > "$STAGE/LEEME.txt" <<EOF
