@@ -1,7 +1,7 @@
 # Paginas Amarillas de Indra — CI de GitLab
 # - test-java / test-dotnet: pruebas automaticas en cada push.
 # - mirror_to_github: espejo GitLab -> GitHub (antibucle por SHA).
-#   Credencial: variable masked MIRROR_SSH_KEY (clave de despliegue SSH).
+#   Credencial: variable masked MIRROR_SSH_KEY_B64 (clave SSH en base64).
 #   NOTA: en GitLab los pipelines disparados por el pull-mirror se activan con
 #   "mirror_trigger_builds"; el workflow de GitHub tambien empuja a GitLab,
 #   lo que dispara este pipeline de forma redundante y segura.
@@ -37,7 +37,7 @@ mirror_to_github:
   script:
     - apk add --no-cache git openssh-client
     - mkdir -p ~/.ssh && chmod 700 ~/.ssh
-    - printf '%s\n' "$MIRROR_SSH_KEY" > ~/.ssh/mirror_key && chmod 600 ~/.ssh/mirror_key
+    - printf '%s' "$MIRROR_SSH_KEY_B64" | base64 -d > ~/.ssh/mirror_key && chmod 600 ~/.ssh/mirror_key
     - ssh-keyscan -t ed25519 github.com >> ~/.ssh/known_hosts 2>/dev/null || true
     - export GIT_SSH_COMMAND="ssh -i ~/.ssh/mirror_key -o IdentitiesOnly=yes"
     - |
