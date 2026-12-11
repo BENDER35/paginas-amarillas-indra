@@ -1,0 +1,12 @@
+# Artefactos de compilacion (se generan con build.sh / compilar.bat)
+linux-java/out/
+linux-java/paginas-amarillas-indra.jar
+windows-dotnet/bin/
+windows-dotnet/obj/
+windows-dotnet/publish/
+windows-dotnet/publish-win/
+dist/
+*.user
+.DS_Store
+__pycache__/
+.tmp-opencode/

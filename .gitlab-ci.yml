@@ -1,0 +1,54 @@
+# Paginas Amarillas de Indra — CI de GitLab
+# - test-java / test-dotnet: pruebas automaticas en cada push.
+# - mirror_to_github: espejo GitLab -> GitHub (antibucle por SHA).
+#   Credencial: variable masked MIRROR_SSH_KEY (clave de despliegue SSH).
+#   NOTA: en GitLab los pipelines disparados por el pull-mirror se activan con
+#   "mirror_trigger_builds"; el workflow de GitHub tambien empuja a GitLab,
+#   lo que dispara este pipeline de forma redundante y segura.
+
+stages: [test, mirror]
+
+test-java:
+  stage: test
+  image: eclipse-temurin:17-jdk
+  script:
+    - chmod +x linux-java/build.sh linux-java/run.sh tests/probar.sh buscar.sh
+    - ./linux-java/build.sh
+    - java -jar linux-java/paginas-amarillas-indra.jar listar
+    - java -jar linux-java/paginas-amarillas-indra.jar buscar minsait
+    - java -jar linux-java/paginas-amarillas-indra.jar --lang eu listar --solo-referencias
+
+test-dotnet:
+  stage: test
+  image: mcr.microsoft.com/dotnet/sdk:8.0
+  script:
+    - dotnet publish windows-dotnet/PaginasAmarillasIndra.csproj -c Release -o /tmp/pub
+    - /tmp/pub/PaginasAmarillasIndra listar
+    - /tmp/pub/PaginasAmarillasIndra buscar proteccion
+    - /tmp/pub/PaginasAmarillasIndra --lang ast buscar minsait
+
+mirror_to_github:
+  stage: mirror
+  image: alpine:latest
+  needs: []
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "main"'
+    - if: '$CI_COMMIT_TAG'
+  script:
+    - apk add --no-cache git openssh-client
+    - mkdir -p ~/.ssh && chmod 700 ~/.ssh
+    - printf '%s\n' "$MIRROR_SSH_KEY" > ~/.ssh/mirror_key && chmod 600 ~/.ssh/mirror_key
+    - ssh-keyscan -t ed25519 github.com >> ~/.ssh/known_hosts 2>/dev/null || true
+    - export GIT_SSH_COMMAND="ssh -i ~/.ssh/mirror_key -o IdentitiesOnly=yes"
+    - |
+      DESTINO="git@github.com:BENDER35/paginas-amarillas-indra.git"
+      HEAD_SHA="$CI_COMMIT_SHA"
+      REMOTO_SHA="$(git ls-remote "$DESTINO" refs/heads/main | awk '{print $1}')"
+      echo "HEAD=$HEAD_SHA  GitHub/main=$REMOTO_SHA"
+      if [ "$HEAD_SHA" = "$REMOTO_SHA" ]; then
+        echo "El commit ya esta en GitHub: nada que espejar (antibucle)."
+      else
+        git push "$DESTINO" HEAD:main
+        git push "$DESTINO" --tags || true
+        echo "Espejo GitLab -> GitHub completado."
+      fi

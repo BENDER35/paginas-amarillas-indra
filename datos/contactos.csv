@@ -1,0 +1,26 @@
+id;nombre;cargo;departamento;sede;ciudad;pais;telefono;email;web;es_referencia;notas
+# ---------------------------------------------------------------------------
+# GUIA RAPIDA DE ESTE FICHERO (las lineas que empiezan por # se ignoran):
+#   id;nombre;cargo;departamento;sede;ciudad;pais;telefono;email;web;es_referencia;notas
+#   es_referencia: s = persona de referencia habitual; n = contacto general
+# Separador: punto y coma ;  |  Codificacion: UTF-8  |  NO uses ; dentro de un campo.
+# PRIVACIDAD: anade solo datos profesionales PUBLICOS o con consentimiento.
+#   Nunca anadas telefonos/correos personales privados (RGPD).
+# Las filas EJEMPLO son plantillas editables: sustituyelas por personas de
+#   referencia reales de tu entorno cuando las conozcas.
+#12 campos exactos por fila. Ejemplo de fila correcta (borra la # para usarla):
+#99;Nombre Apellido;Cargo;Departamento;Sede;Ciudad;Espana;+34 910 000 000;nombre@indra.es;https://www.indracompany.com;s;Nota libre sin punto y coma
+# ---------------------------------------------------------------------------
+1;Indra Group - Sede central;Avenida Bruselas 35 (verificar en la web oficial);Corporativo;Sede central;Alcobendas (Madrid);Espana;+34 914 805 002;;https://www.indracompany.com/es/contacto;n;Telefono publico oficial publicado en indracompany.com (pagina Contacto consultada dic-2026)
+2;Indra Group - Contacto general;Formulario web de contacto;Corporativo;Sede central;Alcobendas (Madrid);Espana;+34 914 805 002;;https://www.indracompany.com/es/contacto;n;Usa el formulario oficial indicando el area (Prensa Talento Accionistas Sostenibilidad etc)
+3;Indra Group - Donde estamos;Red de oficinas;Corporativo;Red global;;46 paises;;;https://www.indracompany.com/es/donde-estamos;n;Pagina oficial con oficinas en 46 paises. Busca tu ciudad en el listado de oficinas
+4;Indra - Proteccion de datos;Delegado de proteccion de datos (DPO);Legal y Cumplimiento;Sede central;Alcobendas (Madrid);Espana;;dpo@indra.es;https://www.indracompany.com;n;Email publico del DPO segun la pagina de Contacto (derechos RGPD)
+5;Indra Group - Sala de prensa;Comunicacion y medios;Comunicacion;Sede central;Alcobendas (Madrid);Espana;;;https://www.indracompany.com/es/sala-de-prensa;n;Para prensa usa la sala de prensa o el formulario web oficial (area Comunicacion y Medios)
+6;Indra Group - Talento y empleo;Empleo y seleccion;Recursos Humanos;Sede central;Alcobendas (Madrid);Espana;;;https://www.indracompany.com/es/talento;n;Consulta las ofertas en el portal de talento oficial de Indra
+7;EJEMPLO Persona de referencia 1;EJEMPLO - Sustituir por nombre real;EJEMPLO Departamento;EJEMPLO Sede;EJEMPLO Ciudad;Espana;;;;s;EJEMPLO - Sustituir por una persona de referencia real (con su consentimiento o dato publico profesional)
+8;EJEMPLO Persona de referencia 2;EJEMPLO - Sustituir por nombre real;Minsait;EJEMPLO Sede;EJEMPLO Ciudad;Espana;;;;s;EJEMPLO - Anade aqui a una persona de referencia de tu equipo o cliente
+9;EJEMPLO Contacto tecnico;EJEMPLO - Soporte y Sistemas;Tecnologia y Sistemas;EJEMPLO Sede;EJEMPLO Ciudad;Espana;;;;s;EJEMPLO - Cambia el nombre el telefono y el email por los datos publicos o profesionales autorizados
+10;Minsait (Indra);Negocios digitales;Minsait;Red global;;Espana;;;;n;Marca de Indra para transformacion digital. Consulta la web oficial para contactos por pais
+11;IndraMind;Inteligencia artificial soberana;IndraMind;Red global;;Espana;;;;n;Area de IA de Indra Group. Consulta la web oficial
+12;Defensa y Espacio;Defensa y Espacio;Defensa;Red global;;Espana;;;;n;Area de defensa y espacio de Indra Group. Consulta la web oficial
+13;Persona Prueba ZZZ;Referencia de prueba;Calidad;;Vitoria;;;;;s;

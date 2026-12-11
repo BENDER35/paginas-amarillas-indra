@@ -1,0 +1,46 @@
+name: Espejo GitHub → GitLab
+
+# Empuja cada commit de main (y tags) a GitLab.
+# Antibucle: si el SHA ya esta en GitLab, no hace nada (el espejo inverso de
+# GitLab-CI hace la misma comprobacion en sentido contrario).
+# Credencial: secreto MIRROR_SSH_KEY (clave de despliegue SSH, solo este repo).
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  workflow_dispatch:
+
+jobs:
+  espejo:
+    runs-on: ubuntu-latest
+    if: github.repository_owner == 'BENDER35'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Preparar clave SSH del espejo
+        env:
+          MIRROR_SSH_KEY: ${{ secrets.MIRROR_SSH_KEY }}
+        run: |
+          mkdir -p ~/.ssh
+          printf '%s\n' "$MIRROR_SSH_KEY" > ~/.ssh/mirror_key
+          chmod 600 ~/.ssh/mirror_key
+          ssh-keyscan -t ed25519 gitlab.com >> ~/.ssh/known_hosts 2>/dev/null
+          echo "GIT_SSH_COMMAND=ssh -i ~/.ssh/mirror_key -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes" >> "$GITHUB_ENV"
+
+      - name: Empujar a GitLab (si falta algo)
+        env:
+          DESTINO: git@gitlab.com:BENDER_5000/paginas-amarillas-indra.git
+        run: |
+          HEAD_SHA="$(git rev-parse HEAD)"
+          REMOTO_SHA="$(git ls-remote "$DESTINO" refs/heads/main | awk '{print $1}')"
+          echo "HEAD=$HEAD_SHA  GitLab/main=$REMOTO_SHA"
+          if [ "$HEAD_SHA" = "$REMOTO_SHA" ]; then
+            echo "El commit ya esta en GitLab: nada que espejar (antibucle)."
+          else
+            git push "$DESTINO" HEAD:main
+            git push "$DESTINO" --tags || true
+            echo "Espejo GitHub -> GitLab completado."
+          fi
