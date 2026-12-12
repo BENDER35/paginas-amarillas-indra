@@ -99,3 +99,20 @@ Añade solo datos profesionales **públicos o con consentimiento** de la persona
 ## 📄 Licencia
 
 Uso libre para fines internos y educativos. Indra, Minsait e IndraMind son marcas de sus respectivos propietarios; este proyecto no está afiliado a Indra.
+
+<!-- PLATAFORMAS:INICIO -->
+## Plataformas: Windows · Android (APK) · Termux y espejo GitHub <-> GitLab
+
+| Plataforma | Versión en este repo | Uso |
+|---|---|---|
+| Linux | Programa principal del repo (`buscar.sh`) | Ejecuta el programa como indica el README principal |
+| Windows | `windows/paginas-amarillas-indra.cmd` / `windows/paginas-amarillas-indra.ps1`, o el proyecto .NET: `windows-dotnet/PaginasAmarillasIndra.csproj` | `powershell -ExecutionPolicy Bypass -File windows\paginas-amarillas-indra.ps1 --list` · `windows\paginas-amarillas-indra.cmd` |
+| Android (APK) | `android/paginas-amarillas-indra.apk` (WebView + puente a Termux) | Instala el APK y pulsa «Ejecutar en Termux» (requiere Termux de F-Droid) |
+| Termux | `termux/paginas-amarillas-indra.sh` | `bash termux/paginas-amarillas-indra.sh --install` · `bash termux/paginas-amarillas-indra.sh --list` · `bash termux/paginas-amarillas-indra.sh --run 1` |
+
+- **Espejo bidireccional automático:** GitHub: https://github.com/BENDER35/paginas-amarillas-indra · GitLab: https://gitlab.com/BENDER_5000/paginas-amarillas-indra
+- GitLab → GitHub: *push mirror* nativo de GitLab (Settings → Repository → Mirroring) + respaldo `mirror-pull-gitlab.yml`.
+- GitHub → GitLab: workflow `mirror-to-gitlab.yml` + `scripts/mirror.sh --to gitlab` (sin `--force`; si diverge, avisa).
+- Verificar sin escribir: `bash scripts/mirror.sh --to gitlab --verify` y `bash scripts/mirror.sh --to github --verify`.
+- Detalle completo y comandos de compilación: [`PLATAFORMAS.md`](PLATAFORMAS.md).
+<!-- PLATAFORMAS:FIN -->
